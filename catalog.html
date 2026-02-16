@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog - E-Book Management</title>
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body class="catalog-page">
+  <header class="catalog-header">
+    <h2>E-Book Catalog</h2>
+    <p>Browse and add e-books to your cart</p>
+  </header>
+
+  <div class="product-grid" id="productGrid">
+    <article class="product-card">
+      <div class="card-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Book">
+      </div>
+      <div class="card-body">
+        <h3>Clean Code</h3>
+        <p class="author">Robert C. Martin</p>
+        <p class="price">$34.99</p>
+        <button class="btn-add" onclick="addToCart('Clean Code', 'Robert C. Martin', 34.99)">Add to Cart</button>
+      </div>
+    </article>
+    <article class="product-card">
+      <div class="card-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Book">
+      </div>
+      <div class="card-body">
+        <h3>Design Patterns</h3>
+        <p class="author">Gang of Four</p>
+        <p class="price">$49.99</p>
+        <button class="btn-add" onclick="addToCart('Design Patterns', 'Gang of Four', 49.99)">Add to Cart</button>
+      </div>
+    </article>
+    <article class="product-card">
+      <div class="card-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Book">
+      </div>
+      <div class="card-body">
+        <h3>Software Engineering</h3>
+        <p class="author">Ian Sommerville</p>
+        <p class="price">$54.99</p>
+        <button class="btn-add" onclick="addToCart('Software Engineering', 'Ian Sommerville', 54.99)">Add to Cart</button>
+      </div>
+    </article>
+    <article class="product-card">
+      <div class="card-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Book">
+      </div>
+      <div class="card-body">
+        <h3>Introduction to Algorithms</h3>
+        <p class="author">CLRS</p>
+        <p class="price">$89.99</p>
+        <button class="btn-add" onclick="addToCart('Introduction to Algorithms', 'CLRS', 89.99)">Add to Cart</button>
+      </div>
+    </article>
+    <article class="product-card">
+      <div class="card-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Book">
+      </div>
+      <div class="card-body">
+        <h3>The Pragmatic Programmer</h3>
+        <p class="author">Hunt & Thomas</p>
+        <p class="price">$39.99</p>
+        <button class="btn-add" onclick="addToCart('The Pragmatic Programmer', 'Hunt & Thomas', 39.99)">Add to Cart</button>
+      </div>
+    </article>
+    <article class="product-card">
+      <div class="card-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Book">
+      </div>
+      <div class="card-body">
+        <h3>JavaScript: The Good Parts</h3>
+        <p class="author">Douglas Crockford</p>
+        <p class="price">$29.99</p>
+        <button class="btn-add" onclick="addToCart('JavaScript: The Good Parts', 'Douglas Crockford', 29.99)">Add to Cart</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="catalog-actions">
+    <a href="cart.html" class="btn-view-cart">View Cart</a>
+  </div>
+
+  <script>
+    function addToCart(title, author, price) {
+      var cart = JSON.parse(localStorage.getItem('ebook_cart')) || [];
+      var existing = cart.find(function(item) { return item.title === title; });
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ title: title, author: author, price: price, quantity: 1 });
+      }
+      localStorage.setItem('ebook_cart', JSON.stringify(cart));
+      alert(title + ' has been added to your cart.');
+    }
+  </script>
+</body>
+</html>
