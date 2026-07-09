@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - E-Book Management</title>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="page">
+  <div class="form-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required placeholder="Enter your password">
+      </div>
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <p class="page-links">Don't have an account? <a href="registration.html">Register here</a></p>
+    <p class="page-links">Explore our <a href="catalog.html">E-Book Catalog</a></p>
+  </div>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var stored = localStorage.getItem('ebook_user');
+      var email = document.getElementById('email').value;
+      if (stored) {
+        var user = JSON.parse(stored);
+        if (user.email === email) {
+          localStorage.setItem('ebook_logged_in', 'true');
+          window.location.href = 'catalog.html';
+          return;
+        }
+      }
+      // Demo: allow any login if no user registered
+      localStorage.setItem('ebook_logged_in', 'true');
+      window.location.href = 'catalog.html';
+    });
+  </script>
+</body>
+</html>

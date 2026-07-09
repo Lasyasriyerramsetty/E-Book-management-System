@@ -1,0 +1,200 @@
+/* ===== E-Book Management System - CSS3 Flex & Grid ===== */
+:root {
+  --color-primary: #2c5f4f;
+  --color-primary-dark: #1e4338;
+  --color-accent: #97c4b8;
+  --color-accent-light: #c9e4de;
+  --color-nav: #1a3c34;
+  --color-nav-hover: #2d6b5a;
+  --color-bg: #f5f8f6;
+  --color-card: #ffffff;
+  --color-text: #2d3748;
+  --color-text-muted: #718096;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --transition: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+/* ----- Header ----- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: white;
+  padding: 14px 20px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.logo {
+  position: absolute;
+  left: 20px;
+  filter: brightness(0) invert(1);
+  transition: transform var(--transition);
+}
+
+.logo:hover {
+  transform: scale(1.08);
+}
+
+.site-title {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ----- Main layout: Grid for sidebar + content ----- */
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(160px, 200px) 1fr;
+  grid-template-rows: 1fr;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ----- Taskbar (nav) - Flex ----- */
+.taskbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background-color: var(--color-nav);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+}
+
+.taskbar-item {
+  color: white;
+  text-decoration: none;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color var(--transition), transform 0.2s ease, padding-left var(--transition);
+  border-left: 3px solid transparent;
+}
+
+.taskbar-item:hover {
+  background-color: var(--color-nav-hover);
+  padding-left: 22px;
+  border-left-color: var(--color-accent);
+}
+
+.taskbar-item:active {
+  background-color: var(--color-primary-dark);
+}
+
+/* ----- Content area ----- */
+.content-area {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+.content-frame {
+  width: 100%;
+  flex: 1 1 auto;
+  border: none;
+  min-height: calc(100vh - 160px);
+  background: var(--color-bg);
+}
+
+/* ----- Footer ----- */
+.site-footer {
+  flex-shrink: 0;
+  background-color: #1a2e28;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: var(--color-accent-light);
+  text-decoration: none;
+  transition: color var(--transition), text-decoration var(--transition);
+}
+
+.site-footer a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.site-footer p + p {
+  margin-top: 4px;
+}
+
+/* ===== Responsive: single column on small screens ===== */
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .taskbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .taskbar-item {
+    padding: 10px 14px;
+    border-left: none;
+    border-radius: var(--radius-sm);
+    flex: 1 1 auto;
+    min-width: 100px;
+    text-align: center;
+  }
+
+  .taskbar-item:hover {
+    padding-left: 14px;
+  }
+
+  .logo {
+    position: static;
+    margin-right: 8px;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-title {
+    font-size: 1.1rem;
+  }
+
+  .taskbar-item {
+    min-width: 80px;
+    font-size: 0.85rem;
+  }
+}
